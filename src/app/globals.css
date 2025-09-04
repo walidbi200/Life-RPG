@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Crimson Text', serif;
+  }
+  
+  body {
+    @apply bg-rpg-dark text-white;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .rpg-card {
+    @apply bg-rpg-darker/80 backdrop-blur-sm border border-rpg-accent/50 rounded-lg shadow-lg;
+  }
+  
+  .rpg-button {
+    @apply bg-gradient-to-r from-rpg-accent to-rpg-accent/80 hover:from-rpg-accent/90 hover:to-rpg-accent/70 
+           text-white font-rpg font-semibold px-4 py-2 rounded-lg transition-all duration-200 
+           border border-rpg-gold/30 hover:border-rpg-gold/60 hover:shadow-lg hover:shadow-rpg-gold/20;
+  }
+  
+  .rpg-button-secondary {
+    @apply bg-rpg-darker/60 hover:bg-rpg-darker/80 text-white font-rpg px-3 py-2 rounded-lg 
+           transition-all duration-200 border border-rpg-silver/30 hover:border-rpg-silver/60;
+  }
+  
+  .progress-bar {
+    @apply w-full bg-rpg-darker rounded-full h-3 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-rpg-exp to-rpg-exp/80 transition-all duration-500 ease-out;
+  }
+  
+  .health-heart {
+    @apply text-rpg-health text-2xl animate-pulse-slow;
+  }
+  
+  .energy-bar {
+    @apply bg-gradient-to-r from-rpg-energy to-rpg-energy/80;
+  }
+  
+  .gold-text {
+    @apply text-rpg-gold font-bold;
+  }
+  
+  .exp-text {
+    @apply text-rpg-exp font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+  
+  .glow-exp {
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+  }
+}
